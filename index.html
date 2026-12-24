@@ -1,0 +1,33 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Finanzas</title><link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#f3f2ef;--c:#fff;--t:#141414;--m:#777;--a:#e0602f;--l:#e6e3de}
+[data-th=dark]{--bg:#0e0e0e;--c:#1b1b1b;--t:#f2f2f2;--m:#999;--l:#333}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:14px system-ui;padding:12px 12px 80px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.card{background:var(--c);border-radius:18px;padding:14px;margin-bottom:12px}
+h3{margin:0 0 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--m)}
+input,select,button{font:inherit;color:var(--t);background:var(--c);border:1px solid var(--l);border-radius:10px;padding:9px;width:100%;margin-bottom:7px}
+button{cursor:pointer}.on,.go{background:var(--a);color:#fff;border-color:var(--a)}
+.row{display:flex;gap:6px;flex-wrap:wrap}.row>*{flex:1;min-width:90px;width:auto}
+.big{font-size:32px;font-weight:700}.li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--l)}.li button{width:auto;margin:0;padding:2px 8px}
+small{color:var(--m)}.bars{display:flex;gap:6px;align-items:flex-end;height:100px}.bars div{flex:1;text-align:center;font-size:11px}.bars i{display:block;background:var(--a);border-radius:5px}
+.dona{width:130px;height:130px;border-radius:50%;margin:auto;mask:radial-gradient(transparent 55%,#000 56%)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--c);padding:8px;gap:6px}nav button{margin:0}
+@media(max-width:899px){section{display:none}section.v{display:block}}
+@media(min-width:900px){nav{display:none}main{display:grid;grid-template-columns:300px 1fr 320px;gap:12px;align-items:start}#s0{grid-column:2;grid-row:1}#s1{grid-column:1;grid-row:1}#s2{grid-column:3;grid-row:1}#s3{grid-column:2;grid-row:2}}
+</style></head><body>
+<header><b>Finanzas</b><button id="th" style="width:auto;margin:0">◐</button></header>
+<main>
+<section id="s0" class="v"><div class="card" id="saldos"></div><div class="card" id="resumen"></div></section>
+<section id="s1"><div class="card"><h3>Movimiento</h3>
+<select id="tipo"><option value="gasto">Gasto</option><option value="ingreso">Ingreso</option><option value="transfer">Transferir / pagar tarjeta</option><option value="compra">Compra de acciones</option><option value="venta">Venta de acciones</option><option value="trading">Trading (ganancia o pérdida)</option></select>
+<div id="campos"></div><button class="go" id="add">Agregar</button></div>
+<div class="card"><h3>Taxi rápido</h3><div class="row" id="tar"></div><select id="tcta"></select><div class="row" id="rutas"></div></div></section>
+<section id="s2"><div class="card"><h3>Movimientos del mes</h3><input type="month" id="mes"><div id="lista"></div></div></section>
+<section id="s3"><div class="card"><h3>Planeados</h3><div id="planes"></div><input id="pn" placeholder="Nombre"><div class="row"><input id="pm" type="number" placeholder="Monto MXN (opcional)"><input id="pf" type="date"></div><button id="padd">Agregar planeado</button></div>
+<div class="card"><h3>Tarjeta de crédito</h3><div id="tc"></div></div>
+<div class="card"><h3>Ajustes</h3><input id="clave" placeholder="Clave de sincronización"><div class="row"><button id="gen">Crear clave</button><button id="con">Conectar</button></div><small id="est"></small><div class="row"><button id="exp">Respaldar</button><button id="imp">Importar</button></div><input type="file" id="file" accept=".json" hidden></div></section>
+</main><nav></nav>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script><script src="app.js"></script></body></html>
